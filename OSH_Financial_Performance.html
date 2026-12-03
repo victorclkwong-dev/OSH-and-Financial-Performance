@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="artifact-type" content="narrative">
-<meta name="design-style" content="neon_noir">
+<meta name="design-style" content="evidence-led academic">
 <title>安全文化、安全績效與財務表現：歐洲 14 年縱貫實證研究</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1181,6 +1181,94 @@ button, input, select, textarea {
   }
   .reveal { opacity: 1; transform: none; }
 }
+/* Professional, low-distraction reading layer */
+:root {
+  color-scheme: light;
+  --background: #f6f8f7;
+  --background-deep: #edf2ef;
+  --surface-container-low: rgba(255,255,255,.93);
+  --surface-container: #ffffff;
+  --surface-container-high: #f1f6f3;
+  --surface-glass-nav: rgba(255,255,255,.94);
+  --on-surface: #16251f;
+  --on-surface-variant: #40544b;
+  --on-surface-muted: #64766d;
+  --outline: #91a39a;
+  --outline-variant: #d8e2dc;
+  --glass-border: rgba(33,72,56,.14);
+  --primary: #0d6b50;
+  --on-primary: #fff;
+  --primary-container: #dff3e9;
+  --on-primary-container: #124a39;
+  --secondary: #176b83;
+  --secondary-container: #dceff4;
+  --tertiary: #a04c1a;
+  --tertiary-container: #fce8dc;
+  --violet: #625191;
+  --violet-container: #eee9fa;
+  --emerald: #16845a;
+  --emerald-container: #dff5e9;
+  --focus: #005fcc;
+  --data-1: #176b83; --data-2: #0d6b50; --data-3: #a04c1a; --data-4: #625191; --data-5: #16845a;
+  --data-context: #789087;
+  --grid-line-color: rgba(22, 61, 46, .07);
+  --surface-pill-inactive: #f0f5f2;
+  --surface-pill-hover: #e2eee8;
+  --surface-card-back: #f5faf7;
+  --surface-track: #dce8e1;
+  --layer-back-border: #d0dfd7;
+  --grad-hero: linear-gradient(125deg,#0d6b50,#176b83);
+  --grad-pillar-1: linear-gradient(120deg,#0d6b50,#176b83);
+  --grad-pillar-2: linear-gradient(120deg,#176b83,#625191);
+  --grad-longitudinal: linear-gradient(120deg,#16845a,#176b83);
+  --grad-resilience: linear-gradient(120deg,#a04c1a,#0d6b50);
+  --shadow-rainbow: 0 14px 35px rgba(19,61,46,.10);
+  --shadow-cyan: 0 10px 25px rgba(23,107,131,.10);
+  --shadow-violet: 0 10px 25px rgba(98,81,145,.10);
+  --shadow-pink: 0 10px 25px rgba(13,107,80,.10);
+  --shadow-orange: 0 10px 25px rgba(160,76,26,.10);
+  --shadow-emerald: 0 10px 25px rgba(22,132,90,.10);
+}
+body { background: var(--background); color: var(--on-surface); line-height: 1.75; }
+.ambient-canvas { opacity: .18; filter: saturate(.55); }
+.site-nav { border-bottom: 1px solid var(--outline-variant); box-shadow: 0 2px 14px rgba(18,48,36,.06); }
+.nav-brand { color: var(--on-surface); font-weight: 800; }
+.nav-link { color: var(--on-surface-variant); font-size: .9rem; }
+.nav-link.is-active, .nav-link:hover { color: var(--primary); }
+.btn-magnetic { min-height: 44px; box-shadow: none !important; border: 1px solid transparent; }
+.btn-primary-glow { background: var(--primary); color: white; }
+.btn-secondary-glow { background: white; color: var(--primary); border-color: var(--primary); }
+.hero-header { border-bottom: 1px solid var(--outline-variant); }
+.gradient-title, .grad-hero-text, .grad-p1-text, .grad-p2-text, .grad-long-text, .grad-res-text { background: none; -webkit-text-fill-color: currentColor; color: var(--on-surface); }
+.section-lede { color: var(--on-surface-variant); max-width: 68ch; }
+.hero-stat-pill, .glass-card, .sim-panel, .timeline-card, .layer-card { background: var(--surface-container); border-color: var(--outline-variant); box-shadow: 0 8px 22px rgba(18,48,36,.06); }
+.hero-stat-num, .coeff-big { color: var(--primary); }
+.card-body, .card-title, .accordion-content, .citation-text { color: var(--on-surface-variant); }
+.card-title { color: var(--on-surface); }
+.eyebrow-pill, .card-kicker { letter-spacing: .06em; font-weight: 700; }
+.practice-toggle { background: #fff; border-color: var(--outline-variant); color: var(--on-surface); min-height: 52px; }
+.practice-toggle:hover, .practice-toggle[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-container); }
+.chip-btn { min-height: 40px; border-color: var(--outline-variant); color: var(--on-surface-variant); background: #fff; }
+.chip-btn.is-selected, .chip-btn:hover { color: white; background: var(--primary); border-color: var(--primary); }
+.site-footer { background: #183b2e; color: #eff8f3; }
+.mobile-menu-toggle { display:none; min-width:44px; min-height:44px; border:1px solid var(--outline-variant); border-radius:.5rem; background:#fff; color:var(--on-surface); font-size:1.2rem; }
+@media (max-width: 900px) {
+  .site-nav { padding: .65rem 1rem; gap:.6rem; flex-wrap:wrap; }
+  .mobile-menu-toggle { display:inline-grid; place-items:center; margin-left:auto; }
+  .nav-links { display:none; order:3; width:100%; padding:.55rem 0 .2rem; flex-direction:column; align-items:stretch; }
+  .site-nav.menu-open .nav-links { display:flex; }
+  .nav-links a { display:block; padding:.65rem .35rem; }
+  .nav-cta { display:none; }
+  .site-nav.menu-open .nav-cta { display:inline-flex; order:4; width:100%; justify-content:center; }
+  .hero-header { padding-top: 2rem; }
+  .hero-actions { gap:.75rem; }
+}
+@media (max-width: 560px) {
+  .main-shell { padding-inline: 1rem; }
+  .section-block { padding-block: 3.25rem; }
+  .hero-metrics-strip { gap:.75rem; }
+  .btn-magnetic { width:100%; justify-content:center; }
+}
 </style>
 </head>
 <body>
@@ -1201,7 +1289,9 @@ button, input, select, textarea {
     <span>安全文化縱貫研究</span>
   </a>
 
-  <ul class="nav-links">
+  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟章節導覽">☰</button>
+
+  <ul class="nav-links" id="primary-navigation">
     <li><a href="#hero" class="nav-link is-active" data-section="hero" data-accent="hero">研究總覽</a></li>
     <li><a href="#pillar-1" class="nav-link" data-section="pillar-1" data-accent="pillar-1">安全文化 → 安全績效</a></li>
     <li><a href="#pillar-2" class="nav-link" data-section="pillar-2" data-accent="pillar-2">安全績效 → 財務成果</a></li>
@@ -1265,7 +1355,7 @@ button, input, select, textarea {
         <div class="layer-card layer-front-1">
           <span class="card-kicker kicker-cyan">PILLAR 01 · 安全文化提升安全績效</span>
           <div class="coeff-big">
-            <span>b = 0.298（負向顯著降傷）</span>
+            <span>b = -0.298（負向顯著降傷）</span>
             <span class="p-badge p-badge-cyan">p &lt; 0.01</span>
           </div>
           <p class="card-body" style="margin-top: var(--space-xs); font-size:0.9rem;">
@@ -2108,6 +2198,27 @@ button, input, select, textarea {
     animateCounter(heroCounters[hc]);
   }
 
+  /* Mobile chapter navigation */
+  var menuButton = document.querySelector('.mobile-menu-toggle');
+  var siteNav = document.querySelector('.site-nav');
+  if (menuButton && siteNav) {
+    menuButton.addEventListener('click', function () {
+      var open = siteNav.classList.toggle('menu-open');
+      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuButton.setAttribute('aria-label', open ? '關閉章節導覽' : '開啟章節導覽');
+      menuButton.textContent = open ? '×' : '☰';
+    });
+    var menuLinks = siteNav.querySelectorAll('a[href^="#"]');
+    for (var ml = 0; ml < menuLinks.length; ml++) {
+      menuLinks[ml].addEventListener('click', function () {
+        siteNav.classList.remove('menu-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', '開啟章節導覽');
+        menuButton.textContent = '☰';
+      });
+    }
+  }
+
   /* 4. Sticky Glass Nav Dynamic Highlight */
   var navLinks = document.querySelectorAll('.nav-link[data-section]');
   var observedSections = document.querySelectorAll('[data-observe-section]');
@@ -2156,8 +2267,10 @@ function updateSimulatorReadout() {
   /* Grounded in paper's Table 1 mean (8.55), Table 2 b = -0.298, Table 3 b = -0.003 & -0.291 */
   var injuryDelta = -(score * 0.298);
   var predictedRate = 8.55 + injuryDelta;
-  var ebitdaGain = -(injuryDelta * (-0.003));
-  var repGain = -(injuryDelta * (-0.291));
+  /* A lower injury rate (negative delta) multiplied by the paper's negative
+     injury-performance coefficients gives a positive relative outcome change. */
+  var ebitdaGain = injuryDelta * (-0.003);
+  var repGain = injuryDelta * (-0.291);
 
   var scoreEl = document.getElementById('sim-score');
   var injuryEl = document.getElementById('sim-injury-delta');
@@ -2168,8 +2281,8 @@ function updateSimulatorReadout() {
 
   if (scoreEl) scoreEl.textContent = `${score} / 6`;
   if (injuryEl) injuryEl.textContent = `${injuryDelta === 0 ? '0.00' : injuryDelta.toFixed(2)} 點`;
-  if (ebitdaEl) ebitdaEl.textContent = `+${ebitdaGain.toFixed(4)} Log`;
-  if (repEl) repEl.textContent = `+${repGain.toFixed(2)} 分`;
+  if (ebitdaEl) ebitdaEl.textContent = `${ebitdaGain >= 0 ? '+' : ''}${ebitdaGain.toFixed(4)} Log`;
+  if (repEl) repEl.textContent = `${repGain >= 0 ? '+' : ''}${repGain.toFixed(2)} 分`;
 
   if (badgeEl) {
     if (score === 6) {
@@ -2271,3 +2384,4 @@ function toggleAccordion(trigger) {
 </script>
 </body>
 </html>
+
