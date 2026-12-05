@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="evidence-led academic">
+<title>安全文化、安全績效與財務表現：歐洲 14 年縱貫實證研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sora:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Neon Noir base adapted to Deep Midnight Navy & vivid multi-spectrum launch palette */
+  --background: #060919;
+  --background-deep: #040612;
+  --surface-container-low: rgba(13, 18, 42, 0.72);
+  --surface-container: rgba(18, 25, 56, 0.62);
+  --surface-container-high: rgba(28, 37, 78, 0.78);
+  --surface-glass-nav: rgba(7, 11, 28, 0.76);
+
+  /* Text */
+  --on-surface: #f1f5ff;
+  --on-surface-variant: #b8c2e0;
+  --on-surface-muted: #8b97bd;
+
+  /* Borders & Rules */
+  --outline: #56638f;
+  --outline-variant: rgba(148, 163, 219, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.14);
+
+  /* Vivid Spectrum Accents */
+  --primary: #ff2d78;
+  --on-primary: #ffffff;
+  --primary-container: rgba(255, 45, 120, 0.16);
+  --on-primary-container: #ffd6e6;
+
+  --secondary: #00e5ff;
+  --secondary-container: rgba(0, 229, 255, 0.14);
+
+  --tertiary: #ff8a3d;
+  --tertiary-container: rgba(255, 138, 61, 0.15);
+
+  --violet: #9d5cff;
+  --violet-container: rgba(157, 92, 255, 0.16);
+
+  --emerald: #10e8a8;
+  --emerald-container: rgba(16, 232, 168, 0.14);
+
+  --error: #ff5757;
+  --on-error: #1a0000;
+
+  /* Data series */
+  --data-1: #00e5ff;
+  --data-2: #ff2d78;
+  --data-3: #ff8a3d;
+  --data-4: #9d5cff;
+  --data-5: #10e8a8;
+  --data-context: #5b6791;
+
+  /* 2. Shared Foundation Tokens */
+  --positive: #10e8a8;
+  --warning: #ffbe3d;
+  --focus: #00e5ff;
+
+  /* Typography */
+  --font-headline: 'Noto Sans TC', 'Sora', sans-serif;
+  --font-body: 'Noto Sans TC', 'Sora', sans-serif;
+  --font-label: 'Space Mono', 'Noto Sans TC', monospace;
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.35rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.65rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+  --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Radii */
+  --rounded: 0.625rem;
+  --rounded-lg: 1.125rem;
+  --rounded-xl: 1.5rem;
+  --rounded-pill: 9999px;
+
+  /* Gradients */
+  --grad-hero: linear-gradient(125deg, #00e5ff 0%, #9d5cff 34%, #ff2d78 68%, #ff8a3d 100%);
+  --grad-pillar-1: linear-gradient(120deg, #00e5ff 0%, #9d5cff 100%);
+  --grad-pillar-2: linear-gradient(120deg, #ff2d78 0%, #ff8a3d 100%);
+  --grad-longitudinal: linear-gradient(120deg, #10e8a8 0%, #00e5ff 55%, #9d5cff 100%);
+  --grad-resilience: linear-gradient(120deg, #ffbe3d 0%, #ff2d78 55%, #9d5cff 100%);
+  --grad-rainbow-border: linear-gradient(135deg, rgba(0, 229, 255, 0.6), rgba(157, 92, 255, 0.55), rgba(255, 45, 120, 0.6), rgba(255, 138, 61, 0.55));
+
+  /* Blob Colors */
+  --blob-violet: rgba(139, 92, 246, 0.34);
+  --blob-pink: rgba(255, 45, 120, 0.28);
+  --blob-cyan: rgba(0, 229, 255, 0.26);
+  --blob-orange: rgba(255, 122, 47, 0.25);
+
+  /* Colored Glass Shadows & Glows */
+  --shadow-rainbow: 0 20px 60px -15px rgba(157, 92, 255, 0.35), 0 10px 35px -10px rgba(0, 229, 255, 0.25), 0 0 40px rgba(255, 45, 120, 0.2);
+  --shadow-cyan: 0 18px 45px -14px rgba(0, 229, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-violet: 0 18px 45px -14px rgba(157, 92, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-pink: 0 18px 45px -14px rgba(255, 45, 120, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-orange: 0 18px 45px -14px rgba(255, 138, 61, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-emerald: 0 18px 45px -14px rgba(16, 232, 168, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  --border-cyan: 1px solid rgba(0, 229, 255, 0.38);
+  --border-violet: 1px solid rgba(157, 92, 255, 0.4);
+  --border-pink: 1px solid rgba(255, 45, 120, 0.4);
+  --border-orange: 1px solid rgba(255, 138, 61, 0.38);
+  --border-emerald: 1px solid rgba(16, 232, 168, 0.38);
+
+  --glow-btn-primary: 0 0 28px rgba(255, 45, 120, 0.55), 0 0 56px rgba(157, 92, 255, 0.35);
+  --glow-btn-cyan: 0 0 26px rgba(0, 229, 255, 0.48), 0 0 48px rgba(157, 92, 255, 0.28);
+
+  --grid-line-color: rgba(148, 163, 219, 0.05);
+  --surface-pill-inactive: rgba(255, 255, 255, 0.05);
+  --surface-pill-hover: rgba(255, 255, 255, 0.1);
+  --surface-card-back: rgba(14, 20, 48, 0.88);
+  --surface-track: rgba(255, 255, 255, 0.08);
+  --layer-back-border: rgba(157, 92, 255, 0.35);
+  --grad-layer-cyan: linear-gradient(145deg, rgba(0, 229, 255, 0.12), rgba(18, 25, 56, 0.85));
+  --grad-layer-pink: linear-gradient(145deg, rgba(255, 45, 120, 0.14), rgba(18, 25, 56, 0.88));
+  --glow-nav-violet: 0 0 18px rgba(157, 92, 255, 0.45);
+  --glow-nav-cyan: 0 0 18px rgba(0, 229, 255, 0.45);
+  --glow-nav-pink: 0 0 18px rgba(255, 45, 120, 0.45);
+  --glow-nav-emerald: 0 0 18px rgba(16, 232, 168, 0.42);
+  --glow-nav-orange: 0 0 18px rgba(255, 138, 61, 0.42);
+  --glow-bar-cyan: 0 0 12px rgba(0, 229, 255, 0.5);
+  --glow-bar-pink: 0 0 12px rgba(255, 45, 120, 0.5);
+  --glow-bar-emerald: 0 0 12px rgba(16, 232, 168, 0.5);
+  --glow-bar-orange: 0 0 12px rgba(255, 190, 61, 0.5);
+  --glow-chip-emerald: 0 0 18px rgba(16, 232, 168, 0.3);
+  --glow-toggle-cyan: 0 0 16px rgba(0, 229, 255, 0.22);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;
+  --dur-short: 260ms;
+  --dur-long: 520ms;
+}
+
+/* Base reset -- required */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Ambient Animated Background Blobs & Subtle Grid */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.blob {
+  position: absolute;
+  border-radius: var(--rounded-pill);
+  filter: blur(95px);
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.blob-1 {
+  width: 44vw;
+  height: 44vw;
+  min-width: 340px;
+  min-height: 340px;
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, var(--blob-violet) 0%, transparent 70%);
+  animation: driftA 24s var(--ease-in-out) infinite alternate;
+}
+
+.blob-2 {
+  width: 40vw;
+  height: 40vw;
+  min-width: 320px;
+  min-height: 320px;
+  top: 12%;
+  right: -10%;
+  background: radial-gradient(circle, var(--blob-cyan) 0%, transparent 70%);
+  animation: driftB 28s var(--ease-in-out) infinite alternate;
+}
+
+.blob-3 {
+  width: 42vw;
+  height: 42vw;
+  min-width: 320px;
+  min-height: 320px;
+  bottom: 12%;
+  left: 10%;
+  background: radial-gradient(circle, var(--blob-pink) 0%, transparent 70%);
+  animation: driftC 26s var(--ease-in-out) infinite alternate;
+}
+
+.blob-4 {
+  width: 38vw;
+  height: 38vw;
+  min-width: 300px;
+  min-height: 300px;
+  bottom: -10%;
+  right: 6%;
+  background: radial-gradient(circle, var(--blob-orange) 0%, transparent 70%);
+  animation: driftD 22s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes driftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(10vw, 8vh, 0) scale(1.12); }
+}
+@keyframes driftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.05); }
+  100% { transform: translate3d(-12vw, 12vh, 0) scale(0.92); }
+}
+@keyframes driftC {
+  0% { transform: translate3d(0, 0, 0) scale(0.95); }
+  100% { transform: translate3d(14vw, -10vh, 0) scale(1.1); }
+}
+@keyframes driftD {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-9vw, -12vh, 0) scale(1.08); }
+}
+
+/* Sticky Glass Navigation Bar */
+.site-nav {
+  position: sticky;
+  top: var(--space-md);
+  z-index: 50;
+  max-width: 1200px;
+  margin: var(--space-md) auto 0;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface-glass-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rounded-pill);
+  box-shadow: var(--shadow-rainbow);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded-pill);
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--dur-short) var(--ease-out),
+              background-color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--on-surface);
+  background-color: var(--surface-pill-hover);
+}
+
+.nav-link.is-active[data-accent="hero"] {
+  color: var(--on-surface);
+  background: var(--violet-container);
+  box-shadow: var(--glow-nav-violet);
+}
+.nav-link.is-active[data-accent="pillar-1"] {
+  color: var(--secondary);
+  background: var(--secondary-container);
+  box-shadow: var(--glow-nav-cyan);
+}
+.nav-link.is-active[data-accent="pillar-2"] {
+  color: var(--primary);
+  background: var(--primary-container);
+  box-shadow: var(--glow-nav-pink);
+}
+.nav-link.is-active[data-accent="longitudinal"] {
+  color: var(--emerald);
+  background: var(--emerald-container);
+  box-shadow: var(--glow-nav-emerald);
+}
+.nav-link.is-active[data-accent="resilience"] {
+  color: var(--tertiary);
+  background: var(--tertiary-container);
+  box-shadow: var(--glow-nav-orange);
+}
+
+/* Magnetic Buttons */
+.btn-magnetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-pill);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out),
+              background-color var(--dur-short) var(--ease-out);
+  will-change: transform;
+}
+
+.btn-primary-glow {
+  background: var(--grad-pillar-2);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary-glow:hover {
+  box-shadow: var(--glow-btn-primary);
+}
+.btn-primary-glow:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary-glow {
+  background: var(--surface-container-high);
+  color: var(--secondary);
+  border: var(--border-cyan);
+  box-shadow: var(--shadow-cyan);
+}
+.btn-secondary-glow:hover {
+  box-shadow: var(--glow-btn-cyan);
+  background: var(--secondary-container);
+}
+.btn-secondary-glow:active {
+  transform: scale(0.97);
+}
+
+.nav-cta {
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Main Container */
+.main-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg) var(--space-3xl);
+}
+.main-shell * { min-width: 0; }
+
+/* Section Layout & Rhythm */
+.section-block {
+  padding: var(--space-3xl) 0 var(--space-2xl);
+  position: relative;
+}
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--outline-variant) 25%, var(--glass-border) 50%, var(--outline-variant) 75%, transparent 100%);
+  margin: var(--space-xl) 0 0;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-pill);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  backdrop-filter: blur(10px);
+}
+
+.eyebrow-hero {
+  background: var(--violet-container);
+  color: var(--on-surface);
+  border: var(--border-violet);
+  box-shadow: var(--shadow-violet);
+}
+.eyebrow-p1 {
+  background: var(--secondary-container);
+  color: var(--secondary);
+  border: var(--border-cyan);
+}
+.eyebrow-p2 {
+  background: var(--primary-container);
+  color: var(--primary);
+  border: var(--border-pink);
+}
+.eyebrow-long {
+  background: var(--emerald-container);
+  color: var(--emerald);
+  border: var(--border-emerald);
+}
+.eyebrow-res {
+  background: var(--tertiary-container);
+  color: var(--tertiary);
+  border: var(--border-orange);
+}
+
+.gradient-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 0 0 var(--space-md);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-hero-text { background-image: var(--grad-hero); font-size: var(--display-size); }
+.grad-p1-text { background-image: var(--grad-pillar-1); font-size: var(--headline-size); }
+.grad-p2-text { background-image: var(--grad-pillar-2); font-size: var(--headline-size); }
+.grad-long-text { background-image: var(--grad-longitudinal); font-size: var(--headline-size); }
+.grad-res-text { background-image: var(--grad-resilience); font-size: var(--headline-size); }
+
+.section-lede {
+  font-size: var(--subhead-size);
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+  margin: 0 0 var(--space-xl);
+  line-height: 1.65;
+}
+
+/* Hero Section */
+.hero-header {
+  min-height: calc(100vh - 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: var(--space-2xl);
+  align-items: center;
+  padding: var(--space-2xl) 0 var(--space-2xl);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: var(--space-xl) 0;
+}
+
+.hero-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.hero-stat-pill {
+  background: var(--surface-container);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  backdrop-filter: blur(14px);
+}
+
+.hero-stat-num {
+  font-family: var(--font-label);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  line-height: 1.2;
+}
+.hero-stat-label {
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+/* 3D Perspective Hero Stage */
+.hero-stage-wrap {
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.hero-3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 440px;
+  transform-style: preserve-3d;
+  transition: transform 180ms var(--ease-out);
+  will-change: transform;
+}
+
+.hero-rainbow-halo {
+  position: absolute;
+  inset: -12px;
+  border-radius: var(--rounded-xl);
+  background: var(--grad-rainbow-border);
+  filter: blur(28px);
+  opacity: 0.55;
+  transform: translateZ(-40px);
+  pointer-events: none;
+}
+
+.layer-card {
+  position: relative;
+  background: var(--surface-container-high);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rounded-xl);
+  padding: var(--space-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.layer-back {
+  box-shadow: var(--shadow-rainbow);
+  border-color: var(--layer-back-border);
+  transform: translateZ(0px);
+}
+
+.layer-front-1 {
+  margin-top: var(--space-md);
+  background: var(--grad-layer-cyan);
+  border: var(--border-cyan);
+  box-shadow: var(--shadow-cyan);
+  transform: translateZ(34px) translateX(-10px);
+}
+
+.layer-front-2 {
+  margin-top: var(--space-md);
+  background: var(--grad-layer-pink);
+  border: var(--border-pink);
+  box-shadow: var(--shadow-pink);
+  transform: translateZ(56px) translateX(10px);
+}
+
+.float-prism {
+  position: absolute;
+  border-radius: var(--rounded);
+  pointer-events: none;
+}
+
+.prism-a {
+  width: 56px;
+  height: 56px;
+  top: -18px;
+  right: -14px;
+  background: var(--grad-pillar-1);
+  opacity: 0.45;
+  transform: translateZ(70px) rotate(24deg);
+  filter: blur(1px);
+  box-shadow: var(--shadow-cyan);
+}
+
+.prism-b {
+  width: 42px;
+  height: 42px;
+  bottom: -14px;
+  left: -16px;
+  border-radius: var(--rounded-pill);
+  background: var(--grad-pillar-2);
+  opacity: 0.55;
+  transform: translateZ(75px);
+  box-shadow: var(--shadow-pink);
+}
+
+.card-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.kicker-cyan { color: var(--secondary); }
+.kicker-pink { color: var(--primary); }
+.kicker-orange { color: var(--tertiary); }
+.kicker-violet { color: var(--violet); }
+.kicker-emerald { color: var(--emerald); }
+
+.coeff-big {
+  font-family: var(--font-label);
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+  font-weight: 700;
+  color: var(--on-surface);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.p-badge {
+  font-size: 0.78rem;
+  padding: 2px var(--space-sm);
+  border-radius: var(--rounded-pill);
+  font-weight: 700;
+}
+.p-badge-cyan { background: var(--secondary-container); color: var(--secondary); border: var(--border-cyan); }
+.p-badge-pink { background: var(--primary-container); color: var(--primary); border: var(--border-pink); }
+.p-badge-orange { background: var(--tertiary-container); color: var(--tertiary); border: var(--border-orange); }
+.p-badge-emerald { background: var(--emerald-container); color: var(--emerald); border: var(--border-emerald); }
+.p-badge-violet { background: var(--violet-container); color: var(--violet); border: var(--border-violet); }
+
+/* Glass Cards & Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.glass-card {
+  background: var(--surface-container);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--rounded-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--glass-border);
+  transition: transform var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+  container-type: inline-size;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+}
+
+.glow-cyan { border: var(--border-cyan); box-shadow: var(--shadow-cyan); }
+.glow-violet { border: var(--border-violet); box-shadow: var(--shadow-violet); }
+.glow-pink { border: var(--border-pink); box-shadow: var(--shadow-pink); }
+.glow-orange { border: var(--border-orange); box-shadow: var(--shadow-orange); }
+.glow-emerald { border: var(--border-emerald); box-shadow: var(--shadow-emerald); }
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+
+.card-body {
+  color: var(--on-surface-variant);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* Progress Bars */
+.progress-wrap {
+  margin-top: var(--space-md);
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+  gap: var(--space-sm);
+}
+.progress-track {
+  height: 10px;
+  border-radius: var(--rounded-pill);
+  background: var(--surface-track);
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--rounded-pill);
+  width: 0%;
+  transition: width 1.1s var(--ease-out);
+}
+.fill-p1 { background: var(--grad-pillar-1); box-shadow: var(--glow-bar-cyan); }
+.fill-p2 { background: var(--grad-pillar-2); box-shadow: var(--glow-bar-pink); }
+.fill-long { background: var(--grad-longitudinal); box-shadow: var(--glow-bar-emerald); }
+.fill-res { background: var(--grad-resilience); box-shadow: var(--glow-bar-orange); }
+
+/* 3D Interactive Flip Cards */
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.flip-card {
+  perspective: 1200px;
+  min-height: 270px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  width: 100%;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  transform-style: preserve-3d;
+  transition: transform 620ms var(--ease-out);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--rounded-xl);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.flip-front {
+  background: var(--surface-container);
+}
+
+.flip-back {
+  background: var(--surface-card-back);
+  transform: rotateY(180deg);
+}
+
+.flip-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rounded);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-cyan { background: var(--secondary-container); color: var(--secondary); border: var(--border-cyan); }
+.icon-violet { background: var(--violet-container); color: var(--violet); border: var(--border-violet); }
+.icon-pink { background: var(--primary-container); color: var(--primary); border: var(--border-pink); }
+.icon-orange { background: var(--tertiary-container); color: var(--tertiary); border: var(--border-orange); }
+.icon-emerald { background: var(--emerald-container); color: var(--emerald); border: var(--border-emerald); }
+
+.flip-hint {
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  color: var(--on-surface-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+/* Interactive Simulator Panel */
+.sim-panel {
+  background: var(--surface-container);
+  border: var(--border-emerald);
+  box-shadow: var(--shadow-emerald);
+  border-radius: var(--rounded-xl);
+  padding: var(--space-xl);
+  backdrop-filter: blur(18px);
+  margin-top: var(--space-xl);
+}
+
+.sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-lg);
+}
+
+.sim-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.chip-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--surface-pill-inactive);
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+.chip-btn:hover {
+  background: var(--surface-pill-hover);
+  color: var(--on-surface);
+}
+.chip-btn.is-selected {
+  background: var(--emerald-container);
+  color: var(--emerald);
+  border: var(--border-emerald);
+  box-shadow: var(--glow-chip-emerald);
+}
+
+.toggle-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.practice-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 54px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--glass-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+.practice-toggle:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.practice-toggle[aria-pressed="true"] {
+  background: var(--secondary-container);
+  color: var(--on-surface);
+  border: var(--border-cyan);
+  box-shadow: var(--glow-toggle-cyan);
+}
+
+.toggle-indicator {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--rounded-pill);
+  border: 2px solid var(--outline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.practice-toggle[aria-pressed="true"] .toggle-indicator {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--background-deep);
+}
+
+.sim-readout {
+  background: var(--surface-container-low);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.sim-metric-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.sim-mini-box {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.svg-chart-box {
+  width: 100%;
+  min-height: 220px;
+  margin-top: var(--space-md);
+}
+
+/* Data Table */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--rounded-xl);
+  border: var(--border-violet);
+  background: var(--surface-container);
+  box-shadow: var(--shadow-violet);
+  margin-top: var(--space-lg);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--space-md);
+  text-align: left;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.data-table th {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--secondary);
+  background: var(--surface-container-high);
+  white-space: nowrap;
+}
+
+.data-table td.num,
+.data-table th.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody tr:hover {
+  background: var(--surface-pill-inactive);
+}
+
+/* Accordions */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.accordion-item {
+  background: var(--surface-container);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rounded-lg);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  transition: border-color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+
+.accordion-item.is-open {
+  border: var(--border-orange);
+  box-shadow: var(--shadow-orange);
+}
+
+.accordion-trigger {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.accordion-trigger:hover {
+  background: var(--surface-pill-inactive);
+}
+
+.accordion-chevron {
+  transition: transform var(--dur-short) var(--ease-out);
+  color: var(--tertiary);
+  flex-shrink: 0;
+}
+.accordion-item.is-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-short) var(--ease-out);
+}
+.accordion-item.is-open .accordion-panel {
+  grid-template-rows: 1fr;
+}
+.accordion-panel-inner {
+  overflow: hidden;
+}
+.accordion-content {
+  padding: 0 var(--space-lg) var(--space-lg);
+  color: var(--on-surface-variant);
+  border-top: 1px solid var(--outline-variant);
+  padding-top: var(--space-md);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-long) var(--ease-out),
+              transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+  border-top: 1px solid var(--outline-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--on-surface-muted);
+  font-size: 0.875rem;
+}
+
+.footnote-author {
+  font-family: var(--font-label);
+  color: var(--on-surface);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-pill);
+  background: var(--surface-container);
+  border: var(--border-violet);
+  box-shadow: var(--shadow-violet);
+}
+
+/* Container queries & Responsive */
+@container (max-width: 360px) {
+  .coeff-big { font-size: 1.45rem; }
+}
+
+@media (max-width: 960px) {
+  .hero-header {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .sim-layout {
+    grid-template-columns: 1fr;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    top: var(--space-xs);
+    margin: var(--space-xs) var(--space-sm) 0;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--rounded-lg);
+    flex-wrap: wrap;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--space-xs);
+  }
+  .main-shell {
+    padding: 0 var(--space-md) var(--space-2xl);
+  }
+  .hero-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+  .toggle-list,
+  .sim-metric-row {
+    grid-template-columns: 1fr;
+  }
+  .layer-front-1,
+  .layer-front-2 {
+    transform: translateZ(16px) translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+/* Professional, low-distraction reading layer */
+:root {
+  color-scheme: light;
+  --background: #f6f8f7;
+  --background-deep: #edf2ef;
+  --surface-container-low: rgba(255,255,255,.93);
+  --surface-container: #ffffff;
+  --surface-container-high: #f1f6f3;
+  --surface-glass-nav: rgba(255,255,255,.94);
+  --on-surface: #16251f;
+  --on-surface-variant: #40544b;
+  --on-surface-muted: #64766d;
+  --outline: #91a39a;
+  --outline-variant: #d8e2dc;
+  --glass-border: rgba(33,72,56,.14);
+  --primary: #0d6b50;
+  --on-primary: #fff;
+  --primary-container: #dff3e9;
+  --on-primary-container: #124a39;
+  --secondary: #176b83;
+  --secondary-container: #dceff4;
+  --tertiary: #a04c1a;
+  --tertiary-container: #fce8dc;
+  --violet: #625191;
+  --violet-container: #eee9fa;
+  --emerald: #16845a;
+  --emerald-container: #dff5e9;
+  --focus: #005fcc;
+  --data-1: #176b83; --data-2: #0d6b50; --data-3: #a04c1a; --data-4: #625191; --data-5: #16845a;
+  --data-context: #789087;
+  --grid-line-color: rgba(22, 61, 46, .07);
+  --surface-pill-inactive: #f0f5f2;
+  --surface-pill-hover: #e2eee8;
+  --surface-card-back: #f5faf7;
+  --surface-track: #dce8e1;
+  --layer-back-border: #d0dfd7;
+  --grad-hero: linear-gradient(125deg,#0d6b50,#176b83);
+  --grad-pillar-1: linear-gradient(120deg,#0d6b50,#176b83);
+  --grad-pillar-2: linear-gradient(120deg,#176b83,#625191);
+  --grad-longitudinal: linear-gradient(120deg,#16845a,#176b83);
+  --grad-resilience: linear-gradient(120deg,#a04c1a,#0d6b50);
+  --shadow-rainbow: 0 14px 35px rgba(19,61,46,.10);
+  --shadow-cyan: 0 10px 25px rgba(23,107,131,.10);
+  --shadow-violet: 0 10px 25px rgba(98,81,145,.10);
+  --shadow-pink: 0 10px 25px rgba(13,107,80,.10);
+  --shadow-orange: 0 10px 25px rgba(160,76,26,.10);
+  --shadow-emerald: 0 10px 25px rgba(22,132,90,.10);
+}
+body { background: var(--background); color: var(--on-surface); line-height: 1.75; }
+.ambient-canvas { opacity: .18; filter: saturate(.55); }
+.site-nav { border-bottom: 1px solid var(--outline-variant); box-shadow: 0 2px 14px rgba(18,48,36,.06); }
+.nav-brand { color: var(--on-surface); font-weight: 800; }
+.nav-link { color: var(--on-surface-variant); font-size: .9rem; }
+.nav-link.is-active, .nav-link:hover { color: var(--primary); }
+.btn-magnetic { min-height: 44px; box-shadow: none !important; border: 1px solid transparent; }
+.btn-primary-glow { background: var(--primary); color: white; }
+.btn-secondary-glow { background: white; color: var(--primary); border-color: var(--primary); }
+.hero-header { border-bottom: 1px solid var(--outline-variant); }
+.gradient-title, .grad-hero-text, .grad-p1-text, .grad-p2-text, .grad-long-text, .grad-res-text { background: none; -webkit-text-fill-color: currentColor; color: var(--on-surface); }
+.section-lede { color: var(--on-surface-variant); max-width: 68ch; }
+.hero-stat-pill, .glass-card, .sim-panel, .timeline-card, .layer-card { background: var(--surface-container); border-color: var(--outline-variant); box-shadow: 0 8px 22px rgba(18,48,36,.06); }
+.hero-stat-num, .coeff-big { color: var(--primary); }
+.card-body, .card-title, .accordion-content, .citation-text { color: var(--on-surface-variant); }
+.card-title { color: var(--on-surface); }
+.eyebrow-pill, .card-kicker { letter-spacing: .06em; font-weight: 700; }
+.practice-toggle { background: #fff; border-color: var(--outline-variant); color: var(--on-surface); min-height: 52px; }
+.practice-toggle:hover, .practice-toggle[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-container); }
+.chip-btn { min-height: 40px; border-color: var(--outline-variant); color: var(--on-surface-variant); background: #fff; }
+.chip-btn.is-selected, .chip-btn:hover { color: white; background: var(--primary); border-color: var(--primary); }
+.site-footer { background: #183b2e; color: #eff8f3; }
+.mobile-menu-toggle { display:none; min-width:44px; min-height:44px; border:1px solid var(--outline-variant); border-radius:.5rem; background:#fff; color:var(--on-surface); font-size:1.2rem; }
+@media (max-width: 900px) {
+  .site-nav { padding: .65rem 1rem; gap:.6rem; flex-wrap:wrap; }
+  .mobile-menu-toggle { display:inline-grid; place-items:center; margin-left:auto; }
+  .nav-links { display:none; order:3; width:100%; padding:.55rem 0 .2rem; flex-direction:column; align-items:stretch; }
+  .site-nav.menu-open .nav-links { display:flex; }
+  .nav-links a { display:block; padding:.65rem .35rem; }
+  .nav-cta { display:none; }
+  .site-nav.menu-open .nav-cta { display:inline-flex; order:4; width:100%; justify-content:center; }
+  .hero-header { padding-top: 2rem; }
+  .hero-actions { gap:.75rem; }
+}
+@media (max-width: 560px) {
+  .main-shell { padding-inline: 1rem; }
+  .section-block { padding-block: 3.25rem; }
+  .hero-metrics-strip { gap:.75rem; }
+  .btn-magnetic { width:100%; justify-content:center; }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-canvas" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+
+<nav class="site-nav" aria-label="頁面章節導覽">
+  <a href="#hero" class="nav-brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="var(--secondary)" stroke-width="2"/>
+      <path d="M8.5 12.5L11 15L16 9.5" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>安全文化縱貫研究</span>
+  </a>
+
+  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="開啟章節導覽">☰</button>
+
+  <ul class="nav-links" id="primary-navigation">
+    <li><a href="#hero" class="nav-link is-active" data-section="hero" data-accent="hero">研究總覽</a></li>
+    <li><a href="#pillar-1" class="nav-link" data-section="pillar-1" data-accent="pillar-1">安全文化 → 安全績效</a></li>
+    <li><a href="#pillar-2" class="nav-link" data-section="pillar-2" data-accent="pillar-2">安全績效 → 財務成果</a></li>
+    <li><a href="#longitudinal" class="nav-link" data-section="longitudinal" data-accent="longitudinal">14 年實證數據</a></li>
+    <li><a href="#resilience" class="nav-link" data-section="resilience" data-accent="resilience">韌性與策略啟示</a></li>
+  </ul>
+
+  <a href="#simulator" class="btn-magnetic btn-primary-glow nav-cta">實證模擬器</a>
+</nav>
+
+<main class="main-shell">
+
+  <!-- HERO SECTION -->
+  <header id="hero" class="hero-header" data-observe-section="hero">
+    <div class="hero-copy">
+      <div class="eyebrow-pill eyebrow-hero">
+        <span>Safety Science · Vol. 172 (2024) · 2005–2019 縱貫實證</span>
+      </div>
+      <h1 class="gradient-title grad-hero-text">
+        安全文化成就更佳安全績效與財務表現
+      </h1>
+      <p class="section-lede">
+        本頁根據西班牙馬拉加大學團隊（Bautista-Bernal 等人）發表於《Safety Science》之 14 年跨國縱貫研究，追蹤歐洲 29 國、829 家上市企業共 3,606 筆企業年觀察值，實證揭示：投資職業健康與安全（OHS）不僅大幅降低總工傷率，更能顯著推動企業 EBITDA 獲利與聲譽價值。
+      </p>
+
+      <div class="hero-actions">
+        <a href="#pillar-1" class="btn-magnetic btn-primary-glow">探索雙重核心機制</a>
+        <a href="#simulator" class="btn-magnetic btn-secondary-glow">互動模擬六大安全實踐</a>
+      </div>
+
+      <div class="hero-metrics-strip">
+        <div class="hero-stat-pill">
+          <div class="hero-stat-num" data-count-to="829" data-suffix=" 家">829 家</div>
+          <div class="hero-stat-label">橫跨歐洲 29 國全產業上市企業</div>
+        </div>
+        <div class="hero-stat-pill">
+          <div class="hero-stat-num" data-count-to="3606" data-suffix=" 筆">3,606 筆</div>
+          <div class="hero-stat-label">2005–2019 年非平衡追蹤觀察值</div>
+        </div>
+        <div class="hero-stat-pill">
+          <div class="hero-stat-num" data-count-to="31.72" data-decimals="2" data-suffix="%">31.72%</div>
+          <div class="hero-stat-label">2019 年全面落實 6 項實踐企業佔比</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stage-wrap">
+      <div class="hero-3d-stage" id="hero-3d-stage">
+        <div class="hero-rainbow-halo" aria-hidden="true"></div>
+        <div class="float-prism prism-a" aria-hidden="true"></div>
+        <div class="float-prism prism-b" aria-hidden="true"></div>
+
+        <div class="layer-card layer-back">
+          <span class="card-kicker kicker-violet">LONGITUDINAL CAUSAL CHAIN · 實證因果鏈</span>
+          <div style="font-weight:700; font-size:1.05rem;">Thomson Reuters Refinitiv ESG 資料庫</div>
+          <p class="card-body" style="margin-top: var(--space-xs); font-size:0.9rem;">
+            平均員工規模 18,753 人（含 197 家員工數少於 250 人之中小型上市企業），採用固定效果 OLS 與 Heckman 兩階段修正模型。
+          </p>
+        </div>
+
+        <div class="layer-card layer-front-1">
+          <span class="card-kicker kicker-cyan">PILLAR 01 · 安全文化提升安全績效</span>
+          <div class="coeff-big">
+            <span>b = -0.298（負向顯著降傷）</span>
+            <span class="p-badge p-badge-cyan">p &lt; 0.01</span>
+          </div>
+          <p class="card-body" style="margin-top: var(--space-xs); font-size:0.9rem;">
+            安全文化指數（0–6 分）與總工傷率呈顯著負相關；全面實施六大安全實踐者降幅更達 b = -1.09（p &lt; 0.01）。
+          </p>
+        </div>
+
+        <div class="layer-card layer-front-2">
+          <span class="card-kicker kicker-pink">PILLAR 02 · 安全績效改善財務成果</span>
+          <div class="coeff-big">
+            <span>b = -0.003 (EBITDA)</span>
+            <span class="p-badge p-badge-pink">p &lt; 0.01</span>
+          </div>
+          <p class="card-body" style="margin-top: var(--space-xs); font-size:0.9rem;">
+            降低總工傷率直接提升企業 Log(EBITDA) 流動性與獲利，同時顯著強化企業聲譽（b = -0.291, p &lt; 0.001）。
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CORE PILLAR 1 -->
+  <section id="pillar-1" class="section-block" data-observe-section="pillar-1">
+    <div class="reveal">
+      <div class="eyebrow-pill eyebrow-p1">CORE PILLAR 01 · 核心支柱一</div>
+      <h2 class="gradient-title grad-p1-text">安全文化如何提升安全績效</h2>
+      <p class="section-lede">
+        不同於僅反映一時情境與易變感知的「安全氛圍（Safety Climate）」，「安全文化（Safety Culture）」是深植於組織內部、由管理層、員工代表與外部夥伴共同形塑的穩定信念與價值體系。當員工將安全價值內化為日常行為準則，便能有效遏止人為失誤並降低總工傷率。
+      </p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <article class="glass-card glow-cyan">
+        <span class="card-kicker kicker-cyan">假說一實證結果 · HYPOTHESIS 1</span>
+        <div class="coeff-big">
+          <span>b = -0.298</span>
+          <span class="p-badge p-badge-cyan">p &lt; 0.01</span>
+        </div>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">總工傷率顯著下降</h3>
+        <p class="card-body">
+          研究採用涵蓋「無損失工時傷害」在內的每百萬工時總工傷率（Total Injury Rate）作為更貼近真實狀況的指標（樣本均值 8.55），證實安全文化（負向關係 b = 0.298, p &lt; 0.01）能顯著減少職場傷亡。
+        </p>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>全面落實 6 項實踐（Dummy 模型）</span>
+            <span>b = -1.09 (p &lt; 0.01)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-p1" data-progress="88"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="glass-card glow-violet">
+        <span class="card-kicker kicker-violet">內化價值抑制人為失誤 · HUMAN FACTOR</span>
+        <div class="coeff-big">
+          <span data-count-to="85" data-suffix="% – 98%">85% – 98%</span>
+          <span class="p-badge p-badge-violet">核心防線</span>
+        </div>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">從組織賦能到行為內化</h3>
+        <p class="card-body">
+          既有研究證實 85% 至 98% 的職場傷害源自人為因素（不安全行為）。透過「組織層級（領導優先順序與資源）」、「群體層級（凝聚力與心理安全）」與「個人層級（安全知識與掌控感）」三大賦能因子，將被動合規轉為主動預防。
+        </p>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>人為因素在工傷成因之佔比區間</span>
+            <span>85% – 98%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-p1" data-progress="94"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="glass-card glow-cyan">
+        <span class="card-kicker kicker-cyan">領導承諾與系統融合 · LEADERSHIP</span>
+        <div class="coeff-big">
+          <span>6 大構面</span>
+          <span class="p-badge p-badge-cyan">0–6 整合評分</span>
+        </div>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">高階承諾驅動全員參與</h3>
+        <p class="card-body">
+          管理階層對預防工作的投入程度是有效安全管理的首要關鍵因素。搭配品質管理系統（如 ISO 9000、Six Sigma、Lean、TQM）消除缺陷與安全隱患，並在互相信任的對話環境中強化員工參與度與通報意願。
+        </p>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>品質管理系統採用率（樣本均值）</span>
+            <span>61%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-p1" data-progress="61"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top: var(--space-2xl);" class="reveal">
+      <h3 class="card-title" style="font-size: 1.45rem; margin-bottom: var(--space-xs);">安全文化六大關鍵實踐（點擊翻轉 3D 卡片檢視實證影響）</h3>
+      <p class="card-body">研究彙整 Refinitiv ESG 資料庫六項二元指標（0–6 分）衡量企業安全文化發展程度，並進一步拆解內部員工與外部承包商的關鍵降傷槓桿。</p>
+
+      <div class="flip-grid">
+        <!-- Flip Card 1 -->
+        <button type="button" class="flip-card" aria-pressed="false" aria-label="翻轉卡片：員工健康與安全政策">
+          <div class="flip-inner">
+            <div class="flip-face flip-front glow-cyan">
+              <div>
+                <div class="flip-top">
+                  <span class="card-kicker kicker-cyan">PRACTICE 01 · 內部政策承諾</span>
+                  <span class="icon-badge icon-cyan" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 7V12C4 16.97 7.42 21.5 12 22.9C16.58 21.5 20 16.97 20 12V7L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+                <h4 class="card-title">員工健康與安全政策</h4>
+                <p class="card-body">建立正式的員工健康與安全改善政策，明確宣示企業對職業安全的最高承諾。</p>
+              </div>
+              <span class="flip-hint">點擊或按 Enter 檢視研究機制 →</span>
+            </div>
+            <div class="flip-face flip-back glow-violet">
+              <div>
+                <span class="card-kicker kicker-violet">機制解析 · POLICY COMMITMENT</span>
+                <h4 class="card-title">設定預防目標與合規基準</h4>
+                <p class="card-body">制定安全政策能將預防方針制度化，配合歐盟 2021–2027 職安衛策略框架，推動跨部門協調與風險告知，讓員工清楚了解作業風險與防護標準。</p>
+              </div>
+              <span class="flip-hint">← 再次點擊返回正面</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Flip Card 2 -->
+        <button type="button" class="flip-card" aria-pressed="false" aria-label="翻轉卡片：員工健康與安全專責團隊">
+          <div class="flip-inner">
+            <div class="flip-face flip-front glow-violet">
+              <div>
+                <div class="flip-top">
+                  <span class="card-kicker kicker-violet">PRACTICE 02 · 員工降傷強效動能</span>
+                  <span class="icon-badge icon-violet" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 21V19C17 16.79 15.21 15 13 15H5C2.79 15 1 16.79 1 19V21M9 11C11.21 11 13 9.21 13 7C13 4.79 11.21 3 9 3C6.79 3 5 4.79 5 7C5 9.21 6.79 11 9 11ZM23 21V19C23 17.13 21.72 15.57 20 15.13M16 3.13C17.72 3.57 19 5.13 19 7C19 8.87 17.72 10.43 16 10.87" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <h4 class="card-title">員工健康與安全專責團隊</h4>
+                <p class="card-body">設立專職或跨層級員工安全衛生委員會與團隊，驅動日常防護與事故調查。</p>
+              </div>
+              <span class="flip-hint">點擊或按 Enter 檢視實證係數 →</span>
+            </div>
+            <div class="flip-face flip-back glow-cyan">
+              <div>
+                <span class="card-kicker kicker-cyan">實證效果 · b = -80.866 (p &lt; 0.05)</span>
+                <h4 class="card-title">大幅降低內部員工總工傷率</h4>
+                <p class="card-body">在分項模型中，設置員工健康安全團隊是最具影響力的兩項舉措之一：負責執行安全程序、深度調查事故原因，並鼓勵第一線勞工主動參與及維持開放溝通。</p>
+              </div>
+              <span class="flip-hint">← 再次點擊返回正面</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Flip Card 3 -->
+        <button type="button" class="flip-card" aria-pressed="false" aria-label="翻轉卡片：OHSAS 18001 / ISO 45001 管理系統">
+          <div class="flip-inner">
+            <div class="flip-face flip-front glow-cyan">
+              <div>
+                <div class="flip-top">
+                  <span class="card-kicker kicker-cyan">PRACTICE 03 · 認證系統防線</span>
+                  <span class="icon-badge icon-cyan" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+                <h4 class="card-title">OHSAS 18001 / ISO 45001 認證</h4>
+                <p class="card-body">導入國際認證職業健康與安全管理系統，建立系統化稽核與應變機制。</p>
+              </div>
+              <span class="flip-hint">點擊或按 Enter 檢視實證係數 →</span>
+            </div>
+            <div class="flip-face flip-back glow-violet">
+              <div>
+                <span class="card-kicker kicker-violet">實證效果 · b = -1.040 (p &lt; 0.01)</span>
+                <h4 class="card-title">高度顯著抑制員工總工傷率</h4>
+                <p class="card-body">系統化要求企業執行工作場所風險評估、定期內部稽核、持續改善與緊急應變計畫；且當關鍵供應商同樣取得認證時，整體安全績效感知更為提升。</p>
+              </div>
+              <span class="flip-hint">← 再次點擊返回正面</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Flip Card 4 -->
+        <button type="button" class="flip-card" aria-pressed="false" aria-label="翻轉卡片：主管與關鍵員工健康安全培訓">
+          <div class="flip-inner">
+            <div class="flip-face flip-front glow-violet">
+              <div>
+                <div class="flip-top">
+                  <span class="card-kicker kicker-violet">PRACTICE 04 · 風險能力建構</span>
+                  <span class="icon-badge icon-violet" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 14L21 9L12 4L3 9L12 14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.5V16.5C6 18.43 8.69 20 12 20C15.31 20 18 18.43 18 16.5V11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <h4 class="card-title">主管與關鍵員工安全培訓</h4>
+                <p class="card-body">針對管理層與關鍵員工提供持續性健康安全培訓，強化風險辨識與案例學習。</p>
+              </div>
+              <span class="flip-hint">點擊或按 Enter 檢視研究機制 →</span>
+            </div>
+            <div class="flip-face flip-back glow-cyan">
+              <div>
+                <span class="card-kicker kicker-cyan">機制解析 · CONTINUOUS TRAINING</span>
+                <h4 class="card-title">消弭知識與現場實踐的落差</h4>
+                <p class="card-body">接受充分安全訓練並認同資訊充足的員工，其安全文化與安全績效顯著高於未受訓者。透過分析真實事故案例累積經驗，有效降低職災與職業病。</p>
+              </div>
+              <span class="flip-hint">← 再次點擊返回正面</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Flip Card 5 -->
+        <button type="button" class="flip-card" aria-pressed="false" aria-label="翻轉卡片：供應鏈健康與安全政策">
+          <div class="flip-inner">
+            <div class="flip-face flip-front glow-cyan">
+              <div>
+                <div class="flip-top">
+                  <span class="card-kicker kicker-cyan">PRACTICE 05 · 承包商降傷關鍵</span>
+                  <span class="icon-badge icon-cyan" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M10 13A5 5 0 0 0 17.54 13.54L20.54 10.54A5 5 0 0 0 13.46 3.46L11.75 5.18M14 11A5 5 0 0 0 6.46 10.46L3.46 13.46A5 5 0 0 0 10.54 20.54L12.25 18.82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <h4 class="card-title">供應鏈健康與安全政策</h4>
+                <p class="card-body">將職業健康與安全保護規範延伸至上下游供應鏈與外包合作夥伴。</p>
+              </div>
+              <span class="flip-hint">點擊或按 Enter 檢視實證係數 →</span>
+            </div>
+            <div class="flip-face flip-back glow-violet">
+              <div>
+                <span class="card-kicker kicker-violet">實證效果 · b = -81.671 (p &lt; 0.01)</span>
+                <h4 class="card-title">降低承包商總工傷率最強槓桿</h4>
+                <p class="card-body">供應鏈勞工常面臨高壓作業環境。實證顯示供應鏈安全政策是降低承包商工傷率最具影響力的舉措：促進跨企業問責協作與安全資訊公開透明。</p>
+              </div>
+              <span class="flip-hint">← 再次點擊返回正面</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Flip Card 6 -->
+        <button type="button" class="flip-card" aria-pressed="false" aria-label="翻轉卡片：供應鏈健康與安全培訓">
+          <div class="flip-inner">
+            <div class="flip-face flip-front glow-violet">
+              <div>
+                <div class="flip-top">
+                  <span class="card-kicker kicker-violet">PRACTICE 06 · 外部知識移轉</span>
+                  <span class="icon-badge icon-violet" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3.6 9H20.4M3.6 15H20.4M12 3C14.5 5.5 15.8 8.7 15.8 12C15.8 15.3 14.5 18.5 12 21M12 3C9.5 5.5 8.2 8.7 8.2 12C8.2 15.3 9.5 18.5 12 21" stroke="currentColor" stroke-width="1.8"/></svg>
+                  </span>
+                </div>
+                <h4 class="card-title">供應鏈關鍵人員安全培訓</h4>
+                <p class="card-body">針對供應鏈中的主管或關鍵人員提供安全規範指導與實務培訓。</p>
+              </div>
+              <span class="flip-hint">點擊或按 Enter 檢視研究機制 →</span>
+            </div>
+            <div class="flip-face flip-back glow-cyan">
+              <div>
+                <span class="card-kicker kicker-cyan">機制解析 · SUPPLY CHAIN ALIGNMENT</span>
+                <h4 class="card-title">補強外包鏈條的預防行為</h4>
+                <p class="card-body">部分供應鏈廠商對安全衛生投入較少，容易產生預防疏失。核心企業主動提供安全培訓與指引，有助於建立一致的跨組織安全文化防線。</p>
+              </div>
+              <span class="flip-hint">← 再次點擊返回正面</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+  </section>
+
+  <!-- CORE PILLAR 2 -->
+  <section id="pillar-2" class="section-block" data-observe-section="pillar-2">
+    <div class="reveal">
+      <div class="eyebrow-pill eyebrow-p2">CORE PILLAR 02 · 核心支柱二</div>
+      <h2 class="gradient-title grad-p2-text">更佳的安全績效如何改善財務成果</h2>
+      <p class="section-lede">
+        許多企業誤將安全衛生視為短期成本負擔，然而研究證實：更高的安全績效（更低的總工傷率）不僅直接推升稅息折舊及攤銷前利潤（EBITDA），更透過成本節省、生產力提升、員工滿意度強化與企業聲譽累積，創造難以被競爭對手複製的長期價值。
+      </p>
+    </div>
+
+    <div class="grid-2 reveal">
+      <article class="glass-card glow-pink">
+        <span class="card-kicker kicker-pink">假說二實證結果 · FINANCIAL PERFORMANCE (EBITDA)</span>
+        <div class="coeff-big">
+          <span>b = -0.003</span>
+          <span class="p-badge p-badge-pink">p &lt; 0.01</span>
+        </div>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">總工傷率下降直接推升企業獲利與流動性</h3>
+        <p class="card-body">
+          在控制企業規模（LogSize, b = 0.691, p &lt; 0.001）並納入 Heckman 逆米爾斯比率（λ = 1.446, p &lt; 0.001）修正選擇偏誤與內生性後，總工傷率與 Log(EBITDA) 呈現顯著負相關（814 家企業、3,303 筆觀察值，R² = 0.48）。工傷率越低，企業現金流動性與營運獲利越強。
+        </p>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>EBITDA 模型解釋力（R²）</span>
+            <span>48%（F = 162.48, p &lt; 0.001）</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-p2" data-progress="48"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="glass-card glow-orange">
+        <span class="card-kicker kicker-orange">穩健性檢定 · CORPORATE REPUTATION</span>
+        <div class="coeff-big">
+          <span>b = -0.291</span>
+          <span class="p-badge p-badge-orange">p &lt; 0.001</span>
+        </div>
+        <h3 class="card-title" style="margin-top: var(--space-sm);">低工傷率大幅強化企業聲譽與營運執照</h3>
+        <p class="card-body">
+          以 Refinitiv ESG「社會支柱評分」（整合勞動力、人權、社區與產品責任共 63 項指標）衡量企業聲譽（829 家企業、3,605 筆觀察值）：職場事故增加會重創企業聲譽，而降低總工傷率搭配積極 CSR 溝通策略（b = 0.243, p &lt; 0.001），能鞏固勞資與客戶信任，維持長期股東價值。
+        </p>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>聲譽效果顯著水準（t 值強度對比）</span>
+            <span>p &lt; 0.001（高度顯著）</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-res" data-progress="92"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-4 reveal" style="margin-top: var(--space-xl);">
+      <article class="glass-card glow-pink">
+        <span class="icon-badge icon-pink" aria-hidden="true" style="margin-bottom: var(--space-md);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2V22M17 5H9.5C7.01 5 5 7.01 5 9.5C5 11.99 7.01 14 9.5 14H14.5C16.99 14 19 16.01 19 18.5C19 20.99 16.99 23 14.5 23H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="card-title">規避直接與隱性成本</h3>
+        <p class="card-body">大幅減少職災衍生的勞工賠償、醫療支出、工時損失（Lost Working Hours）、行政罰鍰與高昂法律訴訟費用，避免不可預見的財務風險。</p>
+      </article>
+
+      <article class="glass-card glow-orange">
+        <span class="icon-badge icon-orange" aria-hidden="true" style="margin-bottom: var(--space-md);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="card-title">提升營運生產力</h3>
+        <p class="card-body">安全且無虞的工作環境降低設備停機與人為失誤，讓員工專注作業品質；實證指出安全態度越積極的企業，工人整體生產力越高。</p>
+      </article>
+
+      <article class="glass-card glow-pink">
+        <span class="icon-badge icon-pink" aria-hidden="true" style="margin-bottom: var(--space-md);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 8.8C4 5.9 6.3 3.5 9.2 3.5C10.9 3.5 12 4.5 12 4.5C12 4.5 13.1 3.5 14.8 3.5C17.7 3.5 20 5.9 20 8.8C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="card-title">強化士氣與工作滿意度</h3>
+        <p class="card-body">保障工作尊嚴與身心安全屬於內部企業社會責任（Internal CSR），能有效提升員工滿意度、勞資關係品質與主動改善之創意參與。</p>
+      </article>
+
+      <article class="glass-card glow-orange">
+        <span class="icon-badge icon-orange" aria-hidden="true" style="margin-bottom: var(--space-md);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="card-title">鞏固 CSR 與競爭優勢</h3>
+        <p class="card-body">CSR 綜合評分對安全績效具顯著正向支撐（b = -0.042, p &lt; 0.001）；良好的職安表現與聲譽成為吸引投資人、客戶與人才的核心競爭護城河。</p>
+      </article>
+    </div>
+
+    <div class="section-divider"></div>
+  </section>
+
+  <!-- LONGITUDINAL DATA & INTERACTIVE SIMULATOR -->
+  <section id="longitudinal" class="section-block" data-observe-section="longitudinal">
+    <div class="reveal">
+      <div class="eyebrow-pill eyebrow-long">LONGITUDINAL EVIDENCE · 14 年實證數據與互動模擬</div>
+      <h2 class="gradient-title grad-long-text">歐洲企業安全文化演進與迴歸實證模型</h2>
+      <p class="section-lede">
+        在 2005 至 2019 年間，歐洲政策與 ISO 45001、ISO 26000 等國際標準持續推進，促使企業安全文化採行率呈現結構性躍升。下方可切換實踐組合，探索研究模型的因果傳導方向與實證數據。
+      </p>
+    </div>
+
+    <!-- Evolution + Geography & Sectors -->
+    <div class="grid-2 reveal">
+      <div class="glass-card glow-emerald">
+        <span class="card-kicker kicker-emerald">2005–2019 採行趨勢 · ADOPTION TRAJECTORY</span>
+        <h3 class="card-title">全面落實 6 項安全文化實踐之企業比例躍升</h3>
+        <p class="card-body">樣本企業（N = 829）對安全文化策略的整合程度隨時間明顯提高，從早期零星採納邁向 2019 年近三分之一全面整合。</p>
+
+        <div class="progress-wrap">
+          <div class="progress-head"><span>2005 年（僅 5 家採 5 項，0 家全採 6 項）</span><span>0.00%</span></div>
+          <div class="progress-track"><div class="progress-fill fill-long" data-progress="2"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head"><span>2006 年（僅 1 家企業全面實施 6 項）</span><span>0.12%</span></div>
+          <div class="progress-track"><div class="progress-fill fill-long" data-progress="4"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head"><span>2019 年（263 / 829 家全面實施 6 項策略）</span><span>31.72%</span></div>
+          <div class="progress-track"><div class="progress-fill fill-long" data-progress="64"></div></div>
+        </div>
+      </div>
+
+      <div class="glass-card glow-cyan">
+        <span class="card-kicker kicker-cyan">樣本分佈 · 29 國與多元產業結構</span>
+        <h3 class="card-title">主要國家代表比例與關鍵產業覆蓋</h3>
+        <p class="card-body">涵蓋高風險製造業與服務業，避免單一產業研究可能產生的選擇偏誤（Selection Bias）。</p>
+
+        <div class="progress-wrap">
+          <div class="progress-head"><span>英國 United Kingdom</span><span>21%</span></div>
+          <div class="progress-track"><div class="progress-fill fill-p1" data-progress="42"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head"><span>法國 France &amp; 義大利 Italy（各佔 10%）</span><span>20%</span></div>
+          <div class="progress-track"><div class="progress-fill fill-p1" data-progress="40"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head"><span>德國 Germany（其餘 25 個歐洲國家合計 51%）</span><span>8%</span></div>
+          <div class="progress-track"><div class="progress-fill fill-p1" data-progress="16"></div></div>
+        </div>
+        <p class="card-body" style="margin-top: var(--space-md); font-size:0.86rem;">
+          主要產業：不動產租賃 (6.68%)、存款信用中介 (6.28%)、電力發輸配 (3.66%)、製藥與化學製造 (各 3.27%)、農礦建築機械 (1.44%)、航太零組件 (1.31%)。
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Simulator -->
+    <div id="simulator" class="sim-panel reveal">
+      <span class="card-kicker kicker-emerald">INTERACTIVE CAUSAL SIMULATOR · 互動實證模擬器</span>
+      <h3 class="card-title" style="font-size: 1.45rem;">安全文化實踐組合模擬（依據論文迴歸係數示意）</h3>
+      <p class="card-body">勾選下列六大安全文化實踐或套用情境預設，即時觀察「安全文化分數（0–6）」如何透過降低「總工傷率（b = -0.298 / 全面實施 b = -1.09）」進而影響「EBITDA（b = -0.003）」與「企業聲譽（b = -0.291）」之相對模型變化。</p>
+
+      <div class="sim-layout">
+        <div>
+          <div class="sim-presets" role="group" aria-label="快速套用企業情境">
+            <button type="button" class="chip-btn" onclick="applyPreset('baseline2005', this)">2005 年起點 (0/6)</button>
+            <button type="button" class="chip-btn" onclick="applyPreset('average', this)">研究樣本均值 (約 2/6)</button>
+            <button type="button" class="chip-btn" onclick="applyPreset('internal', this)">聚焦內部員工安全 (4/6)</button>
+            <button type="button" class="chip-btn is-selected" onclick="applyPreset('full2019', this)">2019 年全面整合標竿 (6/6)</button>
+          </div>
+
+          <div class="toggle-list" id="practice-toggles">
+            <button type="button" class="practice-toggle" data-key="policy_emp" aria-pressed="true" onclick="togglePractice(this)">
+              <span>1. 員工健康與安全政策</span>
+              <span class="toggle-indicator">✓</span>
+            </button>
+            <button type="button" class="practice-toggle" data-key="team_emp" aria-pressed="true" onclick="togglePractice(this)">
+              <span>2. 員工健康安全專責團隊</span>
+              <span class="toggle-indicator">✓</span>
+            </button>
+            <button type="button" class="practice-toggle" data-key="iso45001" aria-pressed="true" onclick="togglePractice(this)">
+              <span>3. OHSAS 18001 / ISO 45001</span>
+              <span class="toggle-indicator">✓</span>
+            </button>
+            <button type="button" class="practice-toggle" data-key="train_emp" aria-pressed="true" onclick="togglePractice(this)">
+              <span>4. 主管與關鍵員工培訓</span>
+              <span class="toggle-indicator">✓</span>
+            </button>
+            <button type="button" class="practice-toggle" data-key="policy_sc" aria-pressed="true" onclick="togglePractice(this)">
+              <span>5. 供應鏈健康安全政策</span>
+              <span class="toggle-indicator">✓</span>
+            </button>
+            <button type="button" class="practice-toggle" data-key="train_sc" aria-pressed="true" onclick="togglePractice(this)">
+              <span>6. 供應鏈安全培訓</span>
+              <span class="toggle-indicator">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-readout" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="card-kicker kicker-cyan" style="margin:0;">模型推估讀數 · MODEL OUTPUT</span>
+            <span id="sim-status-badge" class="p-badge p-badge-emerald">全面整合狀態（Dummy = 1）</span>
+          </div>
+
+          <div class="sim-metric-row">
+            <div class="sim-mini-box">
+              <div style="font-size:0.8rem; color:var(--on-surface-muted);">安全文化總分</div>
+              <div id="sim-score" style="font-family:var(--font-label); font-size:1.7rem; font-weight:700; color:var(--secondary);">6 / 6</div>
+            </div>
+            <div class="sim-mini-box">
+              <div style="font-size:0.8rem; color:var(--on-surface-muted);">推估總工傷率變動</div>
+              <div id="sim-injury-delta" style="font-family:var(--font-label); font-size:1.7rem; font-weight:700; color:var(--emerald);">-1.79 點</div>
+            </div>
+            <div class="sim-mini-box">
+              <div style="font-size:0.8rem; color:var(--on-surface-muted);">EBITDA 保護效益</div>
+              <div id="sim-ebitda-delta" style="font-family:var(--font-label); font-size:1.25rem; font-weight:700; color:var(--primary);">+0.0054 Log</div>
+            </div>
+            <div class="sim-mini-box">
+              <div style="font-size:0.8rem; color:var(--on-surface-muted);">企業聲譽增益</div>
+              <div id="sim-rep-delta" style="font-family:var(--font-label); font-size:1.25rem; font-weight:700; color:var(--tertiary);">+0.52 分</div>
+            </div>
+          </div>
+
+          <div class="svg-chart-box">
+            <svg id="sim-chart-svg" viewBox="0 0 420 200" width="100%" height="200" role="img" aria-label="安全文化分數與總工傷率預測趨勢圖">
+              <defs>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="var(--primary)"/>
+                  <stop offset="50%" stop-color="var(--secondary)"/>
+                  <stop offset="100%" stop-color="var(--emerald)"/>
+                </linearGradient>
+                <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="var(--secondary)" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="var(--secondary)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Gridlines -->
+              <line x1="48" y1="30" x2="395" y2="30" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+              <line x1="48" y1="75" x2="395" y2="75" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+              <line x1="48" y1="120" x2="395" y2="120" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+              <line x1="48" y1="165" x2="395" y2="165" stroke="var(--outline)"/>
+              <!-- Y Labels -->
+              <text x="40" y="34" text-anchor="end" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">8.55</text>
+              <text x="40" y="79" text-anchor="end" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">7.95</text>
+              <text x="40" y="124" text-anchor="end" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">7.35</text>
+              <text x="40" y="169" text-anchor="end" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">6.75</text>
+              <!-- X Labels -->
+              <text x="55" y="185" text-anchor="middle" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">0</text>
+              <text x="111" y="185" text-anchor="middle" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">1</text>
+              <text x="167" y="185" text-anchor="middle" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">2</text>
+              <text x="223" y="185" text-anchor="middle" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">3</text>
+              <text x="279" y="185" text-anchor="middle" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">4</text>
+              <text x="335" y="185" text-anchor="middle" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">5</text>
+              <text x="391" y="185" text-anchor="middle" fill="var(--on-surface-muted)" font-size="10" font-family="var(--font-label)">6 分</text>
+              <!-- Area & Linear Curve based on b = -0.298 per score from sample mean 8.55 -->
+              <polygon points="55,30 111,52 167,74 223,97 279,119 335,141 391,163 391,165 55,165" fill="url(#areaGrad)"/>
+              <polyline points="55,30 111,52 167,74 223,97 279,119 335,141 391,163" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round"/>
+              <!-- Active Marker -->
+              <circle id="sim-marker-glow" cx="391" cy="163" r="12" fill="var(--emerald)" opacity="0.28"/>
+              <circle id="sim-marker-dot" cx="391" cy="163" r="5.5" fill="var(--emerald)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text id="sim-marker-label" x="376" y="146" text-anchor="end" fill="var(--on-surface)" font-size="11" font-weight="700" font-family="var(--font-label)">6.76 / 百萬工時</text>
+            </svg>
+          </div>
+          <p id="sim-insight-note" style="font-size:0.84rem; color:var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+            已同步啟動員工職安團隊（b = -80.866）、ISO 45001 認證（b = -1.040）及供應鏈安全政策（b = -81.671），同時涵蓋內部員工與外部承包商降傷保護。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regression Tables Summary -->
+    <div class="reveal" style="margin-top: var(--space-2xl);">
+      <h3 class="card-title" style="font-size: 1.35rem;">固定效果 OLS 迴歸核心實證數據總表（Table 2 &amp; Table 3）</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>實證模型與驗證對象</th>
+              <th>核心解釋變數</th>
+              <th class="num">迴歸係數 (b)</th>
+              <th class="num">穩健標準誤</th>
+              <th class="num">顯著水準</th>
+              <th class="num">樣本企業 / 觀察值</th>
+              <th class="num">R² / F 值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>H1 主模型：總工傷率 (Table 2 Model 2)</td>
+              <td>安全文化（0–6 指數）</td>
+              <td class="num">-0.298</td>
+              <td class="num">(0.101)</td>
+              <td class="num">p &lt; 0.01 (**)</td>
+              <td class="num">829 / 3,605</td>
+              <td class="num">0.01 / 7.13***</td>
+            </tr>
+            <tr>
+              <td>H1 穩健性：全面安全文化 (Table 2 Model 3)</td>
+              <td>安全文化虛擬變數 (6/6)</td>
+              <td class="num">-1.090</td>
+              <td class="num">(0.341)</td>
+              <td class="num">p &lt; 0.01 (**)</td>
+              <td class="num">829 / 3,606</td>
+              <td class="num">0.01 / 7.42***</td>
+            </tr>
+            <tr>
+              <td>H1 控制 CSR 策略穩健性 (Table 2 Model 4)</td>
+              <td>安全文化 + CSR 策略</td>
+              <td class="num">-0.305</td>
+              <td class="num">(0.091)</td>
+              <td class="num">p &lt; 0.01 (**)</td>
+              <td class="num">829 / 3,605</td>
+              <td class="num">0.01 / 8.21***</td>
+            </tr>
+            <tr>
+              <td>分項分析：員工總工傷率</td>
+              <td>員工健康安全團隊 / ISO 45001</td>
+              <td class="num">-80.866 / -1.040</td>
+              <td class="num">—</td>
+              <td class="num">p &lt; 0.05 / p &lt; 0.01</td>
+              <td class="num">829 追蹤樣本</td>
+              <td class="num">顯著降傷</td>
+            </tr>
+            <tr>
+              <td>分項分析：承包商總工傷率</td>
+              <td>供應鏈健康安全政策</td>
+              <td class="num">-81.671</td>
+              <td class="num">—</td>
+              <td class="num">p &lt; 0.01 (**)</td>
+              <td class="num">829 追蹤樣本</td>
+              <td class="num">顯著降傷</td>
+            </tr>
+            <tr>
+              <td>H2 主模型：企業財務績效 (Table 3 Model 2)</td>
+              <td>總工傷率（含 Heckman λ）</td>
+              <td class="num">-0.003</td>
+              <td class="num">(0.001)</td>
+              <td class="num">p &lt; 0.01 (**)</td>
+              <td class="num">814 / 3,303</td>
+              <td class="num">0.48 / 162.48***</td>
+            </tr>
+            <tr>
+              <td>H2 穩健性：企業聲譽 (Table 3 Model 3)</td>
+              <td>總工傷率（控制 CSR 策略）</td>
+              <td class="num">-0.291</td>
+              <td class="num">(0.062)</td>
+              <td class="num">p &lt; 0.001 (***)</td>
+              <td class="num">829 / 3,605</td>
+              <td class="num">0.18 / 69.38***</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+  </section>
+
+  <!-- ORGANIZATIONAL RESILIENCE & ACCORDIONS -->
+  <section id="resilience" class="section-block" data-observe-section="resilience">
+    <div class="reveal">
+      <div class="eyebrow-pill eyebrow-res">RESILIENCE &amp; IMPLICATIONS · 組織韌性與策略啟示</div>
+      <h2 class="gradient-title grad-res-text">化解管理張力，建立具韌性的安全投資思維</h2>
+      <p class="section-lede">
+        組織韌性是企業預測、準備、回應並適應漸進變化與突發衝擊的能力。要克服「把安全當成短期成本」的惰性思維，管理團隊必須在四種看似矛盾的管理視角之間取得動態平衡。
+      </p>
+    </div>
+
+    <div class="grid-4 reveal">
+      <article class="glass-card glow-cyan">
+        <span class="card-kicker kicker-cyan">防禦一致性 · DEFENSIVE CONSISTENCY</span>
+        <h3 class="card-title">1. 預防控制</h3>
+        <p class="card-body">透過風險管理、實體防護屏障與嚴格標準程序降低威脅，但需防止過度僵化而削弱組織適應力。</p>
+      </article>
+      <article class="glass-card glow-emerald">
+        <span class="card-kicker kicker-emerald">防禦彈性 · DEFENSIVE FLEXIBILITY</span>
+        <h3 class="card-title">2. 警覺行動</h3>
+        <p class="card-body">強化現場對潛在異常與風險訊號的即時辨識與有效反應能力，避免受訓後因交期壓力而疏忽防護。</p>
+      </article>
+      <article class="glass-card glow-pink">
+        <span class="card-kicker kicker-pink">漸進一致性 · PROGRESSIVE CONSISTENCY</span>
+        <h3 class="card-title">3. 績效最佳化</h3>
+        <p class="card-body">追求營運效率與宏大目標的同時，必須避免為趕工或壓低成本而犧牲預防規範，確保安全與產能雙贏。</p>
+      </article>
+      <article class="glass-card glow-orange">
+        <span class="card-kicker kicker-orange">漸進彈性 · PROGRESSIVE FLEXIBILITY</span>
+        <h3 class="card-title">4. 適應性創新</h3>
+        <p class="card-body">持續探索新解決方案與商業模式，並確保創新過程將風險管理納入核心，讓安全文化成為競爭優勢。</p>
+      </article>
+    </div>
+
+    <!-- Interactive Accordions -->
+    <div class="accordion-list reveal">
+      <div class="accordion-item is-open">
+        <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+          <span>一、研究方法嚴謹度與多元穩健性檢定（Econometric Rigor）</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <div class="accordion-content">
+              <p>本研究於 STATA 環境執行追蹤資料固定效果 OLS 迴歸以控制企業不可觀察異質性，並採行多項嚴格檢驗：</p>
+              <ul>
+                <li><strong>異質變異與內生性控制：</strong>使用穩健變異數估計量（Robust Variance Estimators），並導入 Heckman 兩階段方法檢驗選擇偏誤；在財務績效模型中逆米爾斯比率顯著（λ = 1.446, p &lt; 0.001），已採用修正後結果。</li>
+                <li><strong>共線性與替代模型檢驗：</strong>所有模型之變異數膨脹因子（VIF）皆在安全範圍內（Table 2 最高 3.53、Table 3 皆小於 6）；並以廣義估計方程式（GEE）驗證，結論完全一致。</li>
+                <li><strong>非線性關係排除：</strong>另行檢定安全文化與總工傷率之二次項效果，結果皆不顯著，證實兩組因果關係呈現穩定的線性傳導。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+          <span>二、對企業領導者與管理團隊的實務行動建議</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <div class="accordion-content">
+              <ul>
+                <li><strong>重塑決策思維：</strong>領導者應認知「財務績效」與「職場安全」是相輔相成的互補目標，安全投資並非額外費用，而是保護資產、降低賠償並提升品牌價值的長期策略。</li>
+                <li><strong>對症配置關鍵舉措：</strong>欲降低內部員工工傷率，優先建置「員工健康安全團隊」與導入「OHSAS 18001 / ISO 45001」管理系統；欲降低承包商事故，則必須建立明確的「供應鏈安全政策」與培訓輔導。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+          <span>三、對監管機構與公共政策制定者的啟示</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <div class="accordion-content">
+              <p>研究結果為法規設計提供強而有力的實證依據：政策制定者除強化法規監管外，更可透過「誘因導向機制（Incentive-based Approach）」，鼓勵企業導入 OHS 管理系統認證、設立內部職安團隊，並將預防性安全條件延伸至整體供應鏈管理。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+          <span>四、研究限制與未來研究延伸方向</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <div class="accordion-content">
+              <ul>
+                <li><strong>指標深度與次級資料限制：</strong>六項安全文化實踐採二元虛擬變數衡量，難以反映各公司落實深度之差異；且次級 ESG 資料庫對農林漁牧、採礦、食品加工與運輸等高事故產業覆蓋度可能受限。</li>
+                <li><strong>未來擴展方向：</strong>未來可結合第一手企業問卷調查，延伸至非歐洲地區，並納入 COVID-19 疫情後日益受到重視之心理社會風險（Psychosocial Risks）、職業病、缺勤率與損失工時指標；同時需謹慎檢視 CSR 是否僅停留在公關層面。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div>
+    <strong>學術出處：</strong>Bautista-Bernal, I., Quintana-García, C., &amp; Marchante-Lara, M. (2024).
+    <em>Safety culture, safety performance and financial performance. A longitudinal study.</em>
+    Safety Science, 172, 106409. (DOI: 10.1016/j.ssci.2023.106409)
+  </div>
+  <div class="footnote-author">Prepared by Victor Kwong</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Hero 3D Mouse-Tilt Perspective */
+  var stage = document.getElementById('hero-3d-stage');
+  var heroSection = document.getElementById('hero');
+  if (stage && heroSection && !prefersReducedMotion) {
+    heroSection.addEventListener('mousemove', function (e) {
+      var rect = heroSection.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      var rotY = x * 14;
+      var rotX = -y * 12;
+      stage.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    });
+    heroSection.addEventListener('mouseleave', function () {
+      stage.style.transform = `rotateX(0deg) rotateY(0deg)`;
+    });
+  }
+
+  /* 2. Magnetic Buttons */
+  if (!prefersReducedMotion) {
+    var magButtons = document.querySelectorAll('.btn-magnetic');
+    for (var i = 0; i < magButtons.length; i++) {
+      (function (btn) {
+        btn.addEventListener('mousemove', function (e) {
+          var rect = btn.getBoundingClientRect();
+          var dx = (e.clientX - rect.left - rect.width / 2) * 0.22;
+          var dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', function () {
+          btn.style.transform = `translate3d(0, 0, 0)`;
+        });
+      })(magButtons[i]);
+    }
+  }
+
+  /* 3. Scroll-triggered Reveals, Progress Bars, and Counters */
+  function animateCounter(el) {
+    if (el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+    var target = parseFloat(el.dataset.countTo);
+    var decimals = parseInt(el.dataset.decimals || '0', 10);
+    var suffix = el.dataset.suffix || '';
+    if (isNaN(target) || prefersReducedMotion) return;
+
+    var duration = 1100;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = target * eased;
+      var formatted = decimals > 0
+        ? current.toFixed(decimals)
+        : Math.round(current).toLocaleString('en-US');
+      el.textContent = `${formatted}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        var finalFormatted = decimals > 0
+          ? target.toFixed(decimals)
+          : Math.round(target).toLocaleString('en-US');
+        el.textContent = `${finalFormatted}${suffix}`;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function revealElement(el) {
+    el.classList.add('is-visible');
+    var bars = el.querySelectorAll('.progress-fill[data-progress]');
+    for (var b = 0; b < bars.length; b++) {
+      bars[b].style.width = `${bars[b].dataset.progress}%`;
+    }
+    var counters = el.querySelectorAll('[data-count-to]');
+    for (var c = 0; c < counters.length; c++) {
+      animateCounter(counters[c]);
+    }
+  }
+
+  var revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealObs = new IntersectionObserver(function (entries, observer) {
+      for (var k = 0; k < entries.length; k++) {
+        if (entries[k].isIntersecting) {
+          revealElement(entries[k].target);
+          observer.unobserve(entries[k].target);
+        }
+      }
+    }, { threshold: 0.1 });
+
+    for (var r = 0; r < revealItems.length; r++) {
+      revealObs.observe(revealItems[r]);
+    }
+  } else {
+    for (var r2 = 0; r2 < revealItems.length; r2++) {
+      revealElement(revealItems[r2]);
+    }
+  }
+
+  /* Also trigger hero counters on load */
+  var heroCounters = document.querySelectorAll('#hero [data-count-to]');
+  for (var hc = 0; hc < heroCounters.length; hc++) {
+    animateCounter(heroCounters[hc]);
+  }
+
+  /* Mobile chapter navigation */
+  var menuButton = document.querySelector('.mobile-menu-toggle');
+  var siteNav = document.querySelector('.site-nav');
+  if (menuButton && siteNav) {
+    menuButton.addEventListener('click', function () {
+      var open = siteNav.classList.toggle('menu-open');
+      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuButton.setAttribute('aria-label', open ? '關閉章節導覽' : '開啟章節導覽');
+      menuButton.textContent = open ? '×' : '☰';
+    });
+    var menuLinks = siteNav.querySelectorAll('a[href^="#"]');
+    for (var ml = 0; ml < menuLinks.length; ml++) {
+      menuLinks[ml].addEventListener('click', function () {
+        siteNav.classList.remove('menu-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', '開啟章節導覽');
+        menuButton.textContent = '☰';
+      });
+    }
+  }
+
+  /* 4. Sticky Glass Nav Dynamic Highlight */
+  var navLinks = document.querySelectorAll('.nav-link[data-section]');
+  var observedSections = document.querySelectorAll('[data-observe-section]');
+  if ('IntersectionObserver' in window && observedSections.length > 0) {
+    var navObs = new IntersectionObserver(function (entries) {
+      for (var n = 0; n < entries.length; n++) {
+        if (entries[n].isIntersecting) {
+          var id = entries[n].target.getAttribute('data-observe-section');
+          for (var l = 0; l < navLinks.length; l++) {
+            var isMatch = navLinks[l].getAttribute('data-section') === id;
+            navLinks[l].classList.toggle('is-active', isMatch);
+          }
+        }
+      }
+    }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 });
+
+    for (var s = 0; s < observedSections.length; s++) {
+      navObs.observe(observedSections[s]);
+    }
+  }
+
+  /* 5. Interactive 3D Flip Cards */
+  var flipCards = document.querySelectorAll('.flip-card');
+  for (var f = 0; f < flipCards.length; f++) {
+    (function (card) {
+      card.addEventListener('click', function () {
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      });
+    })(flipCards[f]);
+  }
+})();
+
+/* 6. Hoisted Functions for Interactive Simulator & Accordions */
+function updateSimulatorReadout() {
+  var toggles = document.querySelectorAll('#practice-toggles .practice-toggle');
+  var activeKeys = {};
+  var score = 0;
+  for (var i = 0; i < toggles.length; i++) {
+    var pressed = toggles[i].getAttribute('aria-pressed') === 'true';
+    var key = toggles[i].getAttribute('data-key');
+    activeKeys[key] = pressed;
+    if (pressed) score += 1;
+  }
+
+  /* Grounded in paper's Table 1 mean (8.55), Table 2 b = -0.298, Table 3 b = -0.003 & -0.291 */
+  var injuryDelta = -(score * 0.298);
+  var predictedRate = 8.55 + injuryDelta;
+  /* A lower injury rate (negative delta) multiplied by the paper's negative
+     injury-performance coefficients gives a positive relative outcome change. */
+  var ebitdaGain = injuryDelta * (-0.003);
+  var repGain = injuryDelta * (-0.291);
+
+  var scoreEl = document.getElementById('sim-score');
+  var injuryEl = document.getElementById('sim-injury-delta');
+  var ebitdaEl = document.getElementById('sim-ebitda-delta');
+  var repEl = document.getElementById('sim-rep-delta');
+  var badgeEl = document.getElementById('sim-status-badge');
+  var insightEl = document.getElementById('sim-insight-note');
+
+  if (scoreEl) scoreEl.textContent = `${score} / 6`;
+  if (injuryEl) injuryEl.textContent = `${injuryDelta === 0 ? '0.00' : injuryDelta.toFixed(2)} 點`;
+  if (ebitdaEl) ebitdaEl.textContent = `${ebitdaGain >= 0 ? '+' : ''}${ebitdaGain.toFixed(4)} Log`;
+  if (repEl) repEl.textContent = `${repGain >= 0 ? '+' : ''}${repGain.toFixed(2)} 分`;
+
+  if (badgeEl) {
+    if (score === 6) {
+      badgeEl.textContent = `全面整合狀態（Dummy = 1, b = -1.09）`;
+      badgeEl.className = `p-badge p-badge-emerald`;
+    } else if (score >= 3) {
+      badgeEl.textContent = `漸進整合中（線性降傷 b = -0.298/分）`;
+      badgeEl.className = `p-badge p-badge-cyan`;
+    } else {
+      badgeEl.textContent = `初期防護不足（高事故暴露風險）`;
+      badgeEl.className = `p-badge p-badge-pink`;
+    }
+  }
+
+  /* Update SVG marker position */
+  var cx = 55 + score * 56;
+  var cy = 30 + score * 22.17;
+  var dot = document.getElementById('sim-marker-dot');
+  var glow = document.getElementById('sim-marker-glow');
+  var label = document.getElementById('sim-marker-label');
+  if (dot) {
+    dot.setAttribute('cx', String(cx));
+    dot.setAttribute('cy', String(cy.toFixed(1)));
+  }
+  if (glow) {
+    glow.setAttribute('cx', String(cx));
+    glow.setAttribute('cy', String(cy.toFixed(1)));
+  }
+  if (label) {
+    var textAnchor = score <= 2 ? 'start' : 'end';
+    var labelX = score <= 2 ? cx + 12 : cx - 12;
+    var labelY = score === 0 ? cy + 16 : cy - 12;
+    label.setAttribute('x', String(labelX));
+    label.setAttribute('y', String(labelY.toFixed(1)));
+    label.setAttribute('text-anchor', textAnchor);
+    label.textContent = `${predictedRate.toFixed(2)} / 百萬工時`;
+  }
+
+  if (insightEl) {
+    var notes = [];
+    if (activeKeys.team_emp) notes.push(`員工安全團隊（b = -80.866）`);
+    if (activeKeys.iso45001) notes.push(`ISO 45001 認證（b = -1.040）`);
+    if (activeKeys.policy_sc) notes.push(`供應鏈安全政策（b = -81.671）`);
+    if (notes.length > 0) {
+      insightEl.textContent = `目前已啟用關鍵分項槓桿：${notes.join('、')}，為內部員工與外部承包商提供實證降傷保護。`;
+    } else {
+      insightEl.textContent = `目前尚未啟用核心分項槓桿（員工職安團隊、ISO 45001 或供應鏈安全政策），企業面臨較高職業災害與聲譽損失風險。`;
+    }
+  }
+}
+
+function togglePractice(btn) {
+  if (!btn) return;
+  var current = btn.getAttribute('aria-pressed') === 'true';
+  btn.setAttribute('aria-pressed', current ? 'false' : 'true');
+  var ind = btn.querySelector('.toggle-indicator');
+  if (ind) ind.textContent = current ? '' : '✓';
+
+  var presetBtns = document.querySelectorAll('.sim-presets .chip-btn');
+  for (var p = 0; p < presetBtns.length; p++) {
+    presetBtns[p].classList.remove('is-selected');
+  }
+  updateSimulatorReadout();
+}
+
+function applyPreset(presetName, btn) {
+  var presets = {
+    baseline2005: [],
+    average: ['policy_emp', 'train_emp'],
+    internal: ['policy_emp', 'team_emp', 'iso45001', 'train_emp'],
+    full2019: ['policy_emp', 'team_emp', 'iso45001', 'train_emp', 'policy_sc', 'train_sc']
+  };
+  var activeList = presets[presetName] || [];
+  var toggles = document.querySelectorAll('#practice-toggles .practice-toggle');
+  for (var i = 0; i < toggles.length; i++) {
+    var key = toggles[i].getAttribute('data-key');
+    var on = activeList.indexOf(key) !== -1;
+    toggles[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    var ind = toggles[i].querySelector('.toggle-indicator');
+    if (ind) ind.textContent = on ? '✓' : '';
+  }
+
+  var presetBtns = document.querySelectorAll('.sim-presets .chip-btn');
+  for (var p = 0; p < presetBtns.length; p++) {
+    presetBtns[p].classList.remove('is-selected');
+  }
+  if (btn) btn.classList.add('is-selected');
+
+  updateSimulatorReadout();
+}
+
+function toggleAccordion(trigger) {
+  if (!trigger) return;
+  var item = trigger.closest('.accordion-item');
+  if (!item) return;
+  var isOpen = item.classList.toggle('is-open');
+  trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+</script>
+</body>
+</html>
+
